@@ -1,0 +1,143 @@
+{% extends 'airquality/base.html' %}
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/acceuil.css' %}">
+{% block content %}
+    
+    <section class="hero">
+        <div class="container">
+            <h1>Respirez en toute connaissance</h1>
+            <p>Surveillez la qualité de l'air en temps réel et protégez votre santé grâce à notre application innovante de suivi de la pollution atmosphérique.</p>
+            <a href="/register" class="btn">S'inscrire</a>
+        </div>
+    </section>
+    
+    <section class="pollution-sources">
+        <div class="container">
+            <h2 class="section-title">Principales sources de pollution</h2>
+            <div class="card-container">
+                <div class="card">
+                    <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1611273426858-450d8e3c9fce?auto=format&fit=crop&w=600&q=80');"></div>
+                    <div class="card-content">
+                        <h3>Transport</h3>
+                        <p>Les véhicules à moteur émettent des oxydes d'azote (NOx), du monoxyde de carbone (CO), des particules fines (PM) et des composés organiques volatils (COV). Le trafic routier est responsable de plus de 50% de la pollution atmosphérique dans les zones urbaines.</p>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1501876725168-00c445821c9e?auto=format&fit=crop&w=600&q=80');"></div>
+                    <div class="card-content">
+                        <h3>Industrie</h3>
+                        <p>Les usines et installations industrielles rejettent divers polluants comme le dioxyde de soufre (SO2), les oxydes d'azote, les particules fines et des métaux lourds. Les centrales électriques à combustibles fossiles sont particulièrement polluantes.</p>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1589923188651-268a9765e432?auto=format&fit=crop&w=600&q=80');"></div>
+                    <div class="card-content">
+                        <h3>Agriculture</h3>
+                        <p>L'agriculture contribue à la pollution de l'air par l'émission d'ammoniac (NH3) provenant des engrais et des déjections animales, ainsi que par les pesticides. Ces substances peuvent former des particules fines secondaires dans l'atmosphère.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="pollution-effects">
+        <div class="container">
+            <h2 class="section-title">Effets sur la population</h2>
+            
+            <div class="effect-item">
+                <div class="effect-icon">🫁</div>
+                <div>
+                    <h3>Problèmes respiratoires</h3>
+                    <p>La pollution atmosphérique aggrave l'asthme, la bronchite chronique et d'autres maladies respiratoires. L'exposition à long terme peut réduire la fonction pulmonaire et augmenter le risque de développer des maladies pulmonaires obstructives chroniques (MPOC).</p>
+                </div>
+            </div>
+            
+            <div class="effect-item">
+                <div class="effect-icon">❤️</div>
+                <div>
+                    <h3>Maladies cardiovasculaires</h3>
+                    <p>Les particules fines peuvent pénétrer dans la circulation sanguine et contribuer au développement de maladies cardiovasculaires, augmentant le risque d'infarctus, d'AVC et d'hypertension artérielle.</p>
+                </div>
+            </div>
+            
+            <div class="effect-item">
+                <div class="effect-icon">👶</div>
+                <div>
+                    <h3>Développement des enfants</h3>
+                    <p>Les enfants sont particulièrement vulnérables à la pollution de l'air. L'exposition pendant la grossesse et la petite enfance peut entraîner un poids de naissance plus faible, un développement cognitif réduit et un risque accru d'asthme et d'allergies.</p>
+                </div>
+            </div>
+            
+            <div class="effect-item">
+                <div class="effect-icon">🧠</div>
+                <div>
+                    <h3>Effets neurologiques</h3>
+                    <p>Des études récentes suggèrent que l'exposition à la pollution atmosphérique peut être liée à un déclin cognitif accéléré, à la maladie d'Alzheimer et à d'autres troubles neurologiques.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="pollution-gases">
+        <div class="container">
+            <h2 class="section-title">Principaux gaz polluants</h2>
+            
+            <table class="gas-table">
+                <thead>
+                    <tr>
+                        <th>Polluant</th>
+                        <th>Sources principales</th>
+                        <th>Effets sur la santé</th>
+                        <th>Niveau de danger</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Dioxyde d'azote (NO₂)</td>
+                        <td>Trafic routier, centrales électriques</td>
+                        <td>Irritation des voies respiratoires, aggravation de l'asthme</td>
+                        <td><span class="danger-level high">Élevé</span></td>
+                    </tr>
+                    <tr>
+                        <td>Particules fines (PM2.5, PM10)</td>
+                        <td>Combustion, industrie, trafic routier</td>
+                        <td>Maladies respiratoires et cardiovasculaires, cancer du poumon</td>
+                        <td><span class="danger-level high">Élevé</span></td>
+                    </tr>
+                    <tr>
+                        <td>Ozone (O₃)</td>
+                        <td>Réaction chimique entre NOx et COV sous l'effet du soleil</td>
+                        <td>Irritation des yeux et des voies respiratoires, crises d'asthme</td>
+                        <td><span class="danger-level medium">Moyen</span></td>
+                    </tr>
+                    <tr>
+                        <td>Dioxyde de soufre (SO₂)</td>
+                        <td>Centrales électriques, industrie lourde</td>
+                        <td>Irritation des voies respiratoires, aggravation de l'asthme</td>
+                        <td><span class="danger-level medium">Moyen</span></td>
+                    </tr>
+                    <tr>
+                        <td>Monoxyde de carbone (CO)</td>
+                        <td>Combustion incomplète, trafic routier</td>
+                        <td>Réduction de l'oxygénation du sang, maux de tête, fatigue</td>
+                        <td><span class="danger-level high">Élevé</span></td>
+                    </tr>
+                    <tr>
+                        <td>Composés organiques volatils (COV)</td>
+                        <td>Solvants, peintures, combustion</td>
+                        <td>Irritation des yeux et des voies respiratoires, certains sont cancérigènes</td>
+                        <td><span class="danger-level medium">Moyen</span></td>
+                    </tr>
+                    <tr>
+                        <td>Ammoniac (NH₃)</td>
+                        <td>Agriculture, élevage</td>
+                        <td>Irritation des voies respiratoires, formation de particules secondaires</td>
+                        <td><span class="danger-level low">Faible</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+{% endblock %}

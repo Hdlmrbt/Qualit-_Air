@@ -1,0 +1,58 @@
+{% extends 'airquality/base2.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/historique_recherche.css' %}">
+{% endblock %}
+
+{% block title %}Historique météo & pollution{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+  {% if historiques %}
+    <h1>Historique de vos recherches</h1>
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Ville</th>
+            <th>Météo</th>
+            <th>Température (°C)</th>
+            <th>AQI</th>
+            <th>Polluants mesurés</th>
+            <th>Alertes</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for h in historiques %}
+            <tr>
+              <td>{{ h.date|date:"d/m/Y H:i" }}</td>
+              <td>{{ h.ville }}</td>
+              <td>{{ h.description }}</td>
+              <td>{{ h.temperature }}</td>
+              <td>{{ h.aqi }}</td>
+              <td>
+                <div class="polluants-inline">
+                  {% for key, value in h.polluants.items %}
+                    <span>{{ key }} : {{ value }}</span>
+                  {% endfor %}
+                </div>
+              </td>
+              <td>
+                {% for evt in h.alertes %}
+                  <span class="badge">{{ evt }}</span>
+                {% empty %}
+                  —
+                {% endfor %}
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <p>Vous n'avez encore lancé aucune recherche météo.</p>
+  {% endif %}
+</div>
+{% endblock %}

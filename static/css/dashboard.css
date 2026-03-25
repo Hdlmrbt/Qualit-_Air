@@ -1,0 +1,351 @@
+/* Réinitialisation de base */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: linear-gradient(45deg, #e0f7fa, #ffffff);
+  color: #111;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* Container */
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Header */
+header {
+  background-color: white;
+  padding: 15px 0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo-text {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: #0078d7;
+}
+
+/* Navigation */
+.nav {
+  display: flex;
+  gap: 20px;
+}
+
+.nav-link {
+  text-decoration: none;
+  color: #333;
+  font-weight: 500;
+  transition: color 0.2s ease-in-out;
+}
+
+.nav-link:hover {
+  color: #0078d7;
+}
+
+/* Main */
+.py-8 {
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+}
+
+.mb-6 {
+  margin-bottom: 1.5rem;
+}
+
+.text-3xl {
+  font-size: 2rem;
+}
+
+.font-bold {
+  font-weight: bold;
+}
+
+.grid {
+  display: grid;
+}
+
+.grid-cols-3 {
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+}
+
+.gap-6 {
+  gap: 1.5rem;
+}
+
+/* Card */
+.card {
+  background-color: white;
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.2s ease-in-out;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.card-header {
+  margin-bottom: 1rem;
+}
+
+.card-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #111;
+}
+
+.card-description {
+  font-size: 0.875rem;
+  color: #666;
+}
+
+/* Card content */
+.card-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.badge {
+  background-color: #0078d7;
+  color: white;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.aqi-search-section {
+  margin-top: 4rem;
+  padding: 2.5rem 2rem;
+  background: linear-gradient(to right, #e3f2fd, #ffffff);
+  border-radius: 16px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+  transition: background 0.3s ease-in-out;
+}
+
+.aqi-search-section h2 {
+  font-size: 1.8rem;
+  color: #0078d7;
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.city-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+}
+
+.city-form select,
+.city-form button {
+  padding: 0.6rem 1.2rem;
+  font-size: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background-color: #fff;
+  transition: border 0.2s ease, box-shadow 0.2s ease;
+}
+
+.city-form select:focus,
+.city-form button:focus {
+  outline: none;
+  border-color: #0078d7;
+  box-shadow: 0 0 0 3px rgba(0, 120, 215, 0.2);
+}
+
+.city-form button {
+  background-color: #0078d7;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+}
+
+.city-form button:hover {
+  background-color: #005ea6;
+}
+
+.loader {
+  display: none;
+  font-weight: bold;
+  color: #555;
+  text-align: center;
+  font-size: 1rem;
+}
+
+.loader.active {
+  display: block;
+}
+
+#result {
+  margin-top: 2rem;
+  text-align: center;
+  background-color: #f0f8ff;
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  transition: opacity 0.3s ease;
+}
+
+#emoji {
+  width: 70px;
+  height: auto;
+  margin-bottom: 1rem;
+}
+
+#user-information {
+  font-size: 1.1rem;
+  color: #333;
+  font-weight: 500;
+}
+
+
+
+  .city-form select,
+  .city-form button {
+    width: 100%;
+  }
+/* === Nouvelle Section : Sélection de Ville & Qualité de l'air === */
+#city-selector,
+#air-quality-overview,
+#alerts,
+#health-tips {
+  margin-top: 3rem;
+  padding: 2rem;
+  border-radius: 16px;
+  background-color: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+#city-selector h2,
+#air-quality-overview h2,
+#alerts h2,
+#health-tips h2 {
+  color: #0078d7;
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+#city-input {
+  width: 100%;
+  max-width: 400px;
+  padding: 0.75rem;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 1rem;
+  margin-bottom: 1rem;
+}
+
+#fetch-data {
+  padding: 0.75rem 1.5rem;
+  background-color: #0078d7;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease-in-out;
+}
+
+#fetch-data:hover {
+  background-color: #005ea6;
+}
+
+/* Map container */
+#map-container {
+  margin-top: 1rem;
+  margin-bottom: 1.5rem;
+  height: 300px;
+  background-color: #e3f2fd;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: inset 0 0 10px rgba(0,0,0,0.05);
+}
+
+#map {
+  width: 100%;
+  height: 100%;
+}
+
+/* Pollution Details */
+#pollution-details h3 {
+  margin-bottom: 0.5rem;
+  font-size: 1.25rem;
+  color: #333;
+}
+
+#pollutants-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+#pollutants-list li {
+  padding: 0.5rem 0;
+  border-bottom: 1px solid #eee;
+  font-size: 1rem;
+  color: #444;
+}
+
+/* Alert Message */
+#alert-message {
+  font-size: 1rem;
+  font-weight: 500;
+  color: #d9534f;
+  text-align: center;
+}
+
+/* Health Tips */
+#health-advice {
+  font-size: 1rem;
+  text-align: center;
+  color: #2e7d32;
+  font-weight: 500;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  #city-input,
+  #fetch-data {
+    width: 100%;
+  }
+
+  #map-container {
+    height: 200px;
+  }
+}
+
+
+
+
+
+
+
+

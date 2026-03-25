@@ -1,0 +1,133 @@
+:root {
+    --primary-color: #6b8cae;      /* Bleu pastel principal */
+    --secondary-color: #8fb8de;    /* Bleu pastel secondaire */
+    --accent-color: #e2a0be;       /* Rose pastel pour accent */
+    --dark-color: #2c3e50;         /* Bleu foncé */
+    --light-color: #f0f7ff;        /* Bleu très clair pastel */
+    --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--light-color);
+    color: var(--dark-color);
+    line-height: 1.6;
+}
+
+header {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 1rem 0;
+    box-shadow: var(--shadow);
+}
+
+.nav-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: white;
+}
+
+.logo-icon {
+    margin-right: 10px;
+    font-size: 2rem;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+.nav-links li a {
+    color: var(--dark-color);
+    background-color: var(--light-color);
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    box-shadow: var(--shadow);
+}
+
+.nav-links li a:hover {
+    background-color: var(--primary-color);
+    color: white;
+    box-shadow: 0 6px 10px rgba(0, 0, 0, 0.15);
+    text-decoration: none;
+}
+
+/* 🎯 Styles spécifiques à la case profil */
+.nav-links li a.profil-link {
+    background-color: var(--secondary-color); /* bleu pastel */
+    color: white;
+}
+
+.nav-links li a.profil-link:hover {
+    background-color: #6b8cae; /* bleu principal au survol */
+    color: #fff;
+}
+
+/* 👤 Avatar rond si image utilisée */
+.nav-links li a img.avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    object-fit: cover;
+    vertical-align: middle;
+}
+
+/* Contenu principal */
+main .container {
+    padding: 20px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* Pied de page */
+footer {
+    background-color: var(--dark-color);
+    color: white;
+    text-align: center;
+    padding: 2rem 0;
+    margin-top: 40px;
+    box-shadow: var(--shadow);
+    font-size: 1rem;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    list-style: none;
+    margin: 1rem 0 0 0;
+    padding: 0;
+    gap: 1.5rem;
+}
+
+.footer-links li a {
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.footer-links li a:hover {
+    color: var(--secondary-color);
+    text-decoration: underline;
+}

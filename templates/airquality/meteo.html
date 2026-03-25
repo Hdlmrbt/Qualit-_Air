@@ -1,0 +1,145 @@
+{% extends "airquality/base2.html" %}
+
+{% block extra_css %}
+<style>
+  .charts-row {
+    display: flex;
+    justify-content: space-between;
+    margin: 20px 0;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  
+  .chart-container {
+    flex: 1;
+    min-width: 300px;
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  }
+  
+  .chart-container h2 {
+    text-align: center;
+    margin-bottom: 15px;
+    font-size: 1.2em;
+  }
+</style>
+{% endblock %}
+
+{% block title %}Météo par ville{% endblock %}
+
+{% block content %}
+{% if favorites_data %}
+<h2>⭐ Vos villes favorites</h2>
+<div class="row">
+  {% for fav in favorites_data %}
+    <div class="col-md-3">
+      <div class="card mb-3 shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">{{ fav.ville }}</h5>
+          <p class="card-text">AQI : {{ fav.aqi }}</p>
+          <p class="card-text">Température : {{ fav.temperature }} °C</p>
+          <p class="card-text">Description : {{ fav.description|capfirst }}</p>
+          <p class="card-text">Humidité : {{ fav.humidite }}%</p>
+          <p class="card-text">Vent : {{ fav.vent }} m/s</p>
+        </div>
+      </div>
+    </div>
+  {% endfor %}
+</div>
+
+<!-- Ajout des graphiques d'historique -->
+<div class="charts-row">
+  <div class="chart-container">
+    <h2>Nombre de recherches par ville</h2>
+    <canvas id="chartVilles"></canvas>
+  </div>
+  <div class="chart-container">
+    <h2>AQI moyen par ville</h2>
+    <canvas id="chartAQI"></canvas>
+  </div>
+</div>
+{% endif %}
+
+{% endblock %}
+
+{% block extra_js %}
+{{ block.super }}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  // Données pour les graphiques d'historique
+  const statsData = {
+    villes: {{ villes|safe }},
+    nbRecherches: {{ nb_recherches|safe }},
+    villesAQI: {{ villes_aqi|safe }},
+    aqiMoyens: {{ aqi_moyens|safe }}
+  };
+
+  // Graphique des recherches par ville
+  const ctxVilles = document.getElementById('chartVilles');
+  if (ctxVilles) {
+    new Chart(ctxVilles, {
+      type: 'bar',
+      data: {
+        labels: statsData.villes,
+        datasets: [{
+          label: 'Nombre de recherches',
+          data: statsData.nbRecherches,
+          backgroundColor: 'rgba(75, 192, 192, 0.6)',
+          borderColor: 'rgba(75, 192, 192, 1)',
+          borderWidth: 1
+        }]
+      },
+      options: {
+        scales: {
+          y: {
+            beginAtZero: true,
+            ticks: { stepSize: 1 }
+          }
+        }
+      }
+    });
+  }
+
+  // Graphique AQI moyen par ville
+  const ctxAqi = document.getElementById('chartAQI');
+  if (ctxAqi) {
+    new Chart(ctxAqi, {
+      type: 'pie',
+      data: {
+        labels: statsData.villesAQI,
+        datasets: [{
+          label: 'AQI moyen',
+          data: statsData.aqiMoyens,
+          backgroundColor: [
+            'rgba(255, 99, 132, 0.6)',
+            'rgba(255, 159, 64, 0.6)',
+            'rgba(255, 205, 86, 0.6)',
+            'rgba(75, 192, 192, 0.6)',
+            'rgba(54, 162, 235, 0.6)',
+            'rgba(153, 102, 255, 0.6)',
+            'rgba(201, 203, 207, 0.6)'
+          ],
+          borderColor: 'rgba(255, 255, 255, 1)',
+          borderWidth: 1
+        }]
+      },
+      options: {
+        plugins: {
+          tooltip: {
+            callbacks: {
+              label: function(context) {
+                return `${context.label}: AQI moyen ${context.parsed}`;
+              }
+            }
+          }
+        }
+      }
+    });
+  }
+});
+</script>
+{% endblock %}

@@ -1,0 +1,97 @@
+{% extends 'airquality/base.html' %}
+{% load static %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/map.css' %}">
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.3/dist/leaflet.css"/>
+    <style>
+        
+      #map {
+        height: 400px;
+        width: 100%;
+        margin-bottom: 60px;
+      }
+      /* Style légende */
+      .info.legend {
+        background: white;
+        padding: 10px;
+        line-height: 18px;
+        color: #555;
+        box-shadow: 0 0 15px rgba(0,0,0,0.2);
+        border-radius: 5px;
+      }
+      .info.legend i {
+        width: 18px;
+        height: 18px;
+        float: left;
+        margin-right: 8px;
+        opacity: 0.7;
+      }
+    </style>
+{% endblock %}
+
+{% block content %}
+    <h1>Carte Qualité de l'Air</h1>
+    <div id="map"></div>
+{% endblock %}
+
+{% block extra_js %}
+    <script src="https://unpkg.com/leaflet@1.9.3/dist/leaflet.js"></script>
+
+    <script>
+      const lat = {{ lat }};
+      const lon = {{ lon }};
+      const zoom = {{ zoom }};
+      const waqiToken = "{{ waqi_token }}";  // passe le token depuis ta vue Django !
+
+      const osmLayer = L.tileLayer(
+        "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+        {
+          attribution:
+            '&copy; <a href="https://openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+        }
+      );
+
+      const waqiLayer = L.tileLayer(
+        `https://tiles.waqi.info/tiles/usepa-aqi/{z}/{x}/{y}.png?token=${waqiToken}`,
+        {
+          attribution:
+            'Air Quality Tiles &copy; <a href="https://waqi.info">waqi.info</a>',
+        }
+      );
+
+      const map = L.map("map").setView([lat, lon], zoom);
+
+      var legend = L.control({ position: "bottomright" });
+
+      legend.onAdd = function(map) {
+        var div = L.DomUtil.create("div", "info legend");
+        var grades = [0, 50, 100, 150, 200, 300, 500];
+        var colors = [
+          "#009966", // Bon
+          "#ffde33", // Modéré
+          "#ff9933", // Mauvais pour les sensibles
+          "#cc0033", // Mauvais
+          "#660099", // Très mauvais
+          "#7e0023"  // Dangereux
+        ];
+
+        div.innerHTML += "<h4>Indice Qualité Air (AQI)</h4>";
+
+        for (var i = 0; i < grades.length; i++) {
+          div.innerHTML +=
+            '<i style="background:' + colors[i] + '"></i> ' +
+            grades[i] + (grades[i + 1] ? "&ndash;" + grades[i + 1] + "<br>" : "+");
+        }
+
+        return div;
+      };
+
+      legend.addTo(map);
+
+      osmLayer.addTo(map);
+      waqiLayer.addTo(map);
+    </script>
+{% endblock %}

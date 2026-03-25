@@ -1,0 +1,114 @@
+{% extends "airquality/base2.html" %}
+
+{% block title %}Recherche Qualité de l'Air{% endblock %}
+
+{% block content %}
+  <h1 class="mb-4">🌦 Rechercher une ville</h1>
+
+  <form method="POST" class="mb-4">
+    {% csrf_token %}
+    <input type="text" name="city" class="form-control" placeholder="Entrez une ville" required>
+    <button class="btn btn-primary mt-2" type="submit">Rechercher</button>
+  </form>
+
+  {% if error %}
+    <div class="alert alert-danger">{{ error }}</div>
+  {% endif %}
+
+  {% if weather %}
+    <div class="card mb-4">
+      <div class="card-body">
+        <h2>Météo actuelle à {{ weather.name }}</h2>
+        <p><strong>Description :</strong> {{ weather.weather.0.description }}</p>
+        <p><strong>Température :</strong> {{ weather.main.temp }}°C</p>
+        <p><strong>Humidité :</strong> {{ weather.main.humidity }}%</p>
+        <p><strong>Vent :</strong> {{ weather.wind.speed }} m/s</p>
+      </div>
+    </div>
+  {% endif %}
+
+  {% if searched_city %}
+    {% if not is_favorite %}
+      <form method="POST" action="{% url 'add_to_favorites' %}">
+        {% csrf_token %}
+        <input type="hidden" name="ville" value="{{ searched_city }}">
+        <button class="btn btn-outline-success mb-4" type="submit">⭐ Ajouter {{ searched_city }} aux favoris</button>
+      </form>
+    {% else %}
+      <div class="alert alert-success">⭐ {{ searched_city }} est déjà dans vos favoris</div>
+    {% endif %}
+  {% endif %}
+
+  {% if forecast %}
+    <h3>📅 Prévisions (prochains jours)</h3>
+    <canvas id="forecastChart" width="800" height="400"></canvas>
+
+    {{ forecast.list|slice:":5"|json_script:"forecast-data" }}
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+      const forecastData = JSON.parse(document.getElementById('forecast-data').textContent);
+      const labels = forecastData.map(f => f.dt_txt);
+      const temperatures = forecastData.map(f => f.main.temp);
+
+      const ctx = document.getElementById('forecastChart').getContext('2d');
+      const forecastChart = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: labels,
+          datasets: [{
+            label: 'Température (°C)',
+            data: temperatures,
+            fill: false,
+            borderColor: 'rgb(75, 192, 192)',
+            tension: 0.1
+          }]
+        },
+        options: {
+          scales: {
+            x: { display: true, title: { display: true, text: 'Date' } },
+            y: { display: true, title: { display: true, text: 'Température (°C)' } }
+          }
+        }
+      });
+    </script>
+  {% endif %}
+
+  {% if weather or forecast or pollution or recommendations %}
+    <h3>⚠️ Alertes météorologiques</h3>
+    {% if alerts %}
+      {% for alert in alerts %}
+        <div class="alert alert-warning">
+          <strong>{{ alert.event }}</strong><br>
+          {{ alert.description }}
+        </div>
+      {% endfor %}
+    {% else %}
+      <div class="alert alert-info">
+        Aucune alerte pour l'instant.
+      </div>
+    {% endif %}
+  {% endif %}
+
+  {% if pollution %}
+    <h3>🌫 Qualité de l'air</h3>
+    <div class="card p-3">
+      <p><strong>Indice AQI :</strong> {{ pollution.list.0.main.aqi }}</p>
+      <ul>
+        {% for component, value in pollution.list.0.components.items %}
+          <li>{{ component }} : {{ value }} µg/m³</li>
+        {% endfor %}
+      </ul>
+    </div>
+  {% endif %}
+
+  {% if recommendations %}
+    <h3>💡 Recommandations</h3>
+    <ul class="list-group mb-4">
+      {% for r in recommendations %}
+        <li class="list-group-item">{{ r }}</li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+{% endblock %} 
